@@ -62,9 +62,8 @@ jobs:
           cache: npm
           cache-dependency-path: lumine/package-lock.json
       - name: Install Linux build dependencies
-        run: |
-          sudo apt-get update || true
-          sudo apt-get install -y xvfb libx11-dev libxkbfile-dev libsecret-1-dev
+        working-directory: lumine
+        run: node script/install-headless-dependencies.js xvfb libx11-dev libxkbfile-dev libsecret-1-dev
       - name: Provision exact verified runtime and complete server without system installation
         run: |
           mkdir -p "$GITHUB_WORKSPACE/.test-tools/pwsh" "$GITHUB_WORKSPACE/.test-tools/pses"
