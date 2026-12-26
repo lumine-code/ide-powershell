@@ -17,7 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: >-
+          ${{ fromJSON((github.event_name == 'push' || github.event_name == 'pull_request') && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,14 +30,13 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - name: Test scoped GitHub integration transport
-        run: node --test test/github-fetch.test.js
+        run: npm run test:unit
       - run: npm pack --dry-run
   integration:
     name: Real Editor Services and Lumine integration
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      LUMINE_JASMINE_REPORTER: list
       LUMINE_TEST_PACKAGES: ide language-powershell
       PSES_VERSION: 4.7.0
       REQUIRE_PSES: 1
@@ -105,4 +105,4 @@ jobs:
         timeout-minutes: 20
         env:
           LUMINE_TEST_GITHUB_TOKEN: ${{ github.token }}
-        run: xvfb-run --auto-servernum npm start -- --dev --test ../ide-powershell/spec
+        run: xvfb-run --auto-servernum node script/test-renderer.js ../ide-powershell/test/integration
