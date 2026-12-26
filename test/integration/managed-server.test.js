@@ -46,7 +46,14 @@ liveSuite("ide-powershell verified managed distribution", () => {
   );
   it(
     "verifies and preserves the complete official bundle then launches and exercises the managed server",
-    { timeout: 180000 },
+    {
+      timeout: 180000,
+      skip:
+        !process.env.CI &&
+        !process.env.REQUIRE_PSES &&
+        process.env.LUMINE_TEST_MANAGED_INSTALL !== "1" &&
+        "Set LUMINE_TEST_MANAGED_INSTALL=1 to download and install the PowerShell Editor Services bundle.",
+    },
     async () => {
       const clientPath = lumine.packages.getActivePackage("ide").path;
       const Managed = require(path.join(clientPath, "lib", "managed-servers"));

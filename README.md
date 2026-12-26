@@ -35,6 +35,10 @@ PowerShell rename is best effort and restricted to one file. Dynamic scope, gene
 - `ide`: consumed to register Editor Services and its managed installation.
 - `background-tips.provider`: provided to background-tips to explain runtime selection and analyzer fixes.
 
+## Testing
+
+The managed installation test downloads and installs the PowerShell Editor Services bundle in a temporary directory. Set `LUMINE_TEST_MANAGED_INSTALL=1` when running `npm test` locally to include it. The integration workflow enables this test with `REQUIRE_PSES`.
+
 ## Contributing
 
 Got ideas to make this package better, found a bug, or want to help add new features? Just drop your thoughts on GitHub. Any feedback is welcome!
