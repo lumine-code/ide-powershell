@@ -5,15 +5,7 @@ const path = require("node:path");
 const os = require("node:os");
 const { createProject, removeProject, position } = require("../../spec/helpers/project");
 const { serverPath, powershellPath, liveSuite } = require("../../spec/helpers/environment");
-const until = async (check, label) => {
-  const end = Date.now() + 60000;
-  while (Date.now() < end) {
-    const value = await check();
-    if (value) return value;
-    await new Promise((resolve) => setTimeout(resolve, 30));
-  }
-  throw new Error(`${label} timed out`);
-};
+const until = (check, label) => globalThis.conditionPromise(check, label, 60000, 30);
 liveSuite("ide-powershell actual editor routing and lifecycle", () => {
   let directory, editor, service, clientMain, previousPaths, diagnostics, edge;
 

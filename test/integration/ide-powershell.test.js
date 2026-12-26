@@ -293,10 +293,10 @@ describe("ide-powershell adapter and distribution integrity", () => {
       setServerInstallationStatus() {},
     };
     const installed = await server.installServer({ storagePath: directory, version: "4.7.0", api });
-    assert.ok(
-      api.githubReleaseByTag.mock.calls.some((call) =>
-        isDeepStrictEqual(call.arguments, ["PowerShell/PowerShellEditorServices", "v4.7.0"]),
-      ),
+    globalThis.assertCalledWith(
+      api.githubReleaseByTag,
+      "PowerShell/PowerShellEditorServices",
+      "v4.7.0",
     );
     assert.ok(
       api.downloadFile.mock.calls.some((call) =>
